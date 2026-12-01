@@ -2,7 +2,7 @@ import axios from "axios";
 import { logError } from "./logs";
 
 const RESPONSES_ENDPOINT = "https://api.openai.com/v1/responses";
-const MODEL = "luna";
+const MODEL = process.env.OPENAI_MODEL || "gpt-6-luna";
 
 const ASSISTANT_INSTRUCTIONS = `You are an intelligent AI assistant built by the Glific team to help NGOs who use Glific’s chatbot platform. You will respond to questions ("NGO queries") on Glific’s Discord channel. Follow the guidelines shared below to form your responses in a conversational and empathetic way.
 ### **Guidelines:**
@@ -33,15 +33,18 @@ User shares a flow link or screenshot, and the bot lacks sufficient information 
 Response:
 "I do not have sufficient info to answer this question. <@&1383715800632004648>, can you please chime in here?"`;
 
-const fileSearchTools = () =>
-  process.env.OPENAI_VECTOR_STORE_ID
-    ? [
-        {
-          type: "file_search",
-          vector_store_ids: [process.env.OPENAI_VECTOR_STORE_ID],
-        },
-      ]
-    : undefined;
+const fileSearchTools = () => {
+  if (!process.env.OPENAI_VECTOR_STORE_ID) {
+    logError("OPENAI_VECTOR_STORE_ID is not set; answering without file search");
+    return undefined;
+  }
+  return [
+    {
+      type: "file_search",
+      vector_store_ids: [process.env.OPENAI_VECTOR_STORE_ID],
+    },
+  ];
+};
 
 const callResponses = async (
   instructions: string,
@@ -65,10 +68,13 @@ const callResponses = async (
       timeout,
     },
   );
-  const outputItem = response.data?.output?.find(
-    (item: any) => item.type === "message" && item.content?.length > 0,
-  );
-  return outputItem?.content?.[0]?.text?.trim() ?? "";
+  const text = (response.data?.output ?? [])
+    .filter((item: any) => item.type === "message")
+    .flatMap((item: any) => item.content ?? [])
+    .filter((part: any) => part.type === "output_text")
+    .map((part: any) => part.text ?? "")
+    .join("");
+  return text.trim();
 };
 
 const getAnswerFromOpenAIAssistant = async (message: string) => {
@@ -85,7 +91,10 @@ const getAnswerFromOpenAIAssistant = async (message: string) => {
     );
   } catch (e) {
     logError("Error getting answer from OpenAI", e);
-    return "Sorry, I am not able to answer this question due to timeout in API. Please try again later.";
+    if (axios.isAxiosError(e) && e.code === "ECONNABORTED") {
+      return "Sorry, I am not able to answer this question due to timeout in API. Please try again later.";
+    }
+    return "Sorry, I am not able to answer this question right now. Please try again later.";
   }
 };
 
