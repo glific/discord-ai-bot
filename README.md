@@ -18,7 +18,6 @@ A comprehensive Discord bot for Glific support with AI-powered responses, ticket
     - Install the bot in a test server using Discord Provided Link (You need to be a server admin)
     - After installing limit bot to test channel in Server Settings > Integrations > Bots > Manage
 - OpenAI API Key (For first AI Response)
-    - You also need to create a new prompt in OpenAI Platform for the assistant response and save id into `OPENAI_PROMPT_ID`
 - Google Cloud Service Account (For Google Sheets Integration)
     - Create a new service account and download the JSON key file.
     - Add the service account email to the Google Sheet and grant it `Editor` access.
@@ -38,8 +37,8 @@ Fill in the required values in `.env`:
 | `BOT_TOKEN` | [Discord Developer Portal](https://discord.com/developers/applications) → Your App → Bot → Token |
 | `GUILD_ID` | Discord → Server Settings → Widget → Server ID (enable Developer Mode first) |
 | `CHANNEL_ID` | Right-click the forum channel in Discord → Copy Channel ID |
+| `OPENAI_VECTOR_STORE_ID` | OpenAI Platform → Storage → Vector store (file search for assistant response) |
 | `OPENAI_API_KEY` | [OpenAI Platform](https://platform.openai.com/api-keys) |
-| `OPENAI_PROMPT_ID` | OpenAI Platform → Prompt for Assistant Response |
 | `GCP_CLIENT_EMAIL` | Google Cloud → IAM → Service Accounts → your service account email |
 | `GCP_PRIVATE_KEY` | Google Cloud → Service Account → Keys → Add Key (JSON) — copy the `private_key` field |
 | `SPREADSHEET_ID` | From the Google Sheet URL: `docs.google.com/spreadsheets/d/<SPREADSHEET_ID>/edit` |
