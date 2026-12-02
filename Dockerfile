@@ -1,12 +1,8 @@
-FROM node:26.14.0-alpine
-
-# Node 26 images no longer bundle Yarn
-RUN npm install -g yarn@1.22.22
+FROM node:24.23.0-alpine
 
 WORKDIR /app
 
 COPY package.json yarn.lock ./
-COPY vendor ./vendor
 
 RUN yarn install --frozen-lockfile
 
