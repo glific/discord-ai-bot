@@ -1,4 +1,7 @@
-FROM node:26-alpine
+FROM node:26.14.0-alpine
+
+# Node 26 images no longer bundle Yarn
+RUN npm install -g yarn@1.22.22
 
 WORKDIR /app
 
