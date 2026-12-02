@@ -12,7 +12,7 @@ A comprehensive Discord bot for Glific support with AI-powered responses, ticket
 
 ## 📋 Prerequisites
 
-- Node.js (v16 or higher)
+- Node.js v26 (LTS)
 - Discord Bot Token
     - Create a new bot in Discord Developer Portal and enabled `Message Content` intent.
     - Install the bot in a test server using Discord Provided Link (You need to be a server admin)
