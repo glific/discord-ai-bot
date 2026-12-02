@@ -6,6 +6,7 @@ RUN npm install -g yarn@1.22.22
 WORKDIR /app
 
 COPY package.json yarn.lock ./
+COPY vendor ./vendor
 
 RUN yarn install --frozen-lockfile
 

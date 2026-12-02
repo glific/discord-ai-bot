@@ -38,5 +38,8 @@
     "@types/cors": "^2.8.19",
     "@types/node": "^26",
     "tsx": "^4.23.15"
+  },
+  "resolutions": {
+    "buffer-equal-constant-time": "file:./vendor/buffer-equal-constant-time"
   }
 }

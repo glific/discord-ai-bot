@@ -1,0 +1,7 @@
+{
+  "name": "buffer-equal-constant-time",
+  "version": "1.0.1",
+  "description": "Node 25+ compatible drop-in for buffer-equal-constant-time (upstream reads the removed buffer.SlowBuffer at load)",
+  "main": "index.js",
+  "license": "BSD-3-Clause"
+}
