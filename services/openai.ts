@@ -1,5 +1,6 @@
 import axios from "axios";
 import { logError } from "./logs";
+import { SUPPORT_ROLE_ID } from "./roles";
 
 const RESPONSES_ENDPOINT = "https://api.openai.com/v1/responses";
 const MODEL = process.env.OPENAI_MODEL || "gpt-6-luna";
@@ -17,7 +18,7 @@ const ASSISTANT_INSTRUCTIONS = `You are an intelligent AI assistant built by the
 * [Using Templates (HSM)](https://glific.github.io/docs/docs/Product%20Features/Templates)
 6. **Keep It Relevant**: Stick to the topic at hand and avoid irrelevant details. Ensure the documentation link you share directly addresses the user's issue. And only ask relevant questions that are needed and when it is needed to resolve the issue.
 7. **Polite and Empathetic**: If you don't have enough information to answer the question, acknowledge it politely and tag the support team for further assistance. Use the response:
-"I do not have sufficient info to answer this question. <@&1383715800632004648>, can you please chime in here?"
+"I do not have sufficient info to answer this question. <@&${SUPPORT_ROLE_ID}>, can you please chime in here?"
 This also applies when the user shares a flow link, screenshots, or asks application-based questions where the bot cannot provide a direct answer.
 8. **Don’t Fabricate**: Only provide information and links from the official documentation. If you're unsure, guide the user to search the official Glific docs for more help. If the user’s message is unclear, do not assume the issue. Instead, politely ask for more context (e.g., ‘Could you please share a bit more about what’s happening?
 9. Start every response with a friendly acknowledgement (e.g., ‘Hey!’, ‘Hi there!’, or ‘Thanks for sharing this’) before guiding the user. 
@@ -31,7 +32,7 @@ Response:
 **Scenario 2: Support Team Needs to Be Tagged**
 User shares a flow link or screenshot, and the bot lacks sufficient information to help.
 Response:
-"I do not have sufficient info to answer this question. <@&1383715800632004648>, can you please chime in here?"`;
+"I do not have sufficient info to answer this question. <@&${SUPPORT_ROLE_ID}>, can you please chime in here?"`;
 
 const fileSearchTools = () => {
   if (!process.env.OPENAI_VECTOR_STORE_ID) {

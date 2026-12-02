@@ -3,6 +3,7 @@ import { Octokit } from "@octokit/rest";
 import { ThreadChannel } from "discord.js";
 import { logError, logInfo } from "./logs";
 import { summarizeThreadForGithub } from "./openai";
+import { DEV_ROLE_ID } from "./roles";
 
 const ISSUE_LINK_RE = /https?:\/\/github\.com\/[^\s)]+\/issues\/\d+/i;
 const SUPPORT_LABEL = "support";
@@ -254,7 +255,7 @@ export const createGitHubIssueFromThread = async (
     await attachToBoard(octokit, owner, repo, issue);
 
     await thread.send(
-      `🛠️ A GitHub issue has been created for this ticket: ${issue.html_url}`,
+      `<@&${DEV_ROLE_ID}> 🛠️ A GitHub issue has been created for this ticket: ${issue.html_url}`,
     );
   } catch (error) {
     logError("Error creating GitHub issue", error);
