@@ -12,6 +12,7 @@ import getAnswerFromOpenAIAssistant from "../openai";
 import dayjs from "dayjs";
 import { updateSheets, writeToSheets } from "../sheet";
 import { logError } from "../logs";
+import { SUPPORT_ROLE_ID } from "../roles";
 import { getForumTags, getRatingButtons } from "../../constants";
 import { recordTicketClosure } from "./commands/close";
 import { createGitHubIssueFromThread } from "../github";
@@ -142,11 +143,14 @@ export const onThreadCreate = async (thread: ThreadChannel) => {
       await thread.send({ content: chunk });
     }
 
-    await thread.send({
-      content:
-        "Was this helpful in resolving your query? Or do you need further support?",
-      components: [feedbackButtons],
-    });
+    // Skip the feedback prompt when the bot already escalated to humans.
+    if (!answer.includes(`<@&${SUPPORT_ROLE_ID}>`)) {
+      await thread.send({
+        content:
+          "Was this helpful in resolving your query? Or do you need further support?",
+        components: [feedbackButtons],
+      });
+    }
 
     let values = [
       [
@@ -302,11 +306,8 @@ export const handleAIFeedback = async (interaction: ButtonInteraction) => {
         components: [getRatingButtons(thread.id)],
       });
     } else if (needSupport) {
-      const role = thread.guild.roles.cache.find(
-        (role) => role.name === "Glific Support",
-      );
       await thread.send(
-        `Thanks for letting us know! ${role?.toString()} has been notified and will assist you shortly.`,
+        `Thanks for letting us know! <@&${SUPPORT_ROLE_ID}> has been notified and will assist you shortly.`,
       );
     }
 
