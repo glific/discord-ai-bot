@@ -12,7 +12,7 @@ A comprehensive Discord bot for Glific support with AI-powered responses, ticket
 
 ## 📋 Prerequisites
 
-- Node.js v24.22.1+ (LTS)
+- Node.js 24 LTS, v24.22.1 or later within 24.x (Node 25+ not supported)
 - Yarn 1.22.22 (`npm install -g yarn@1.22.22`)
 - Discord Bot Token
     - Create a new bot in Discord Developer Portal and enabled `Message Content` intent.
